@@ -1,0 +1,16 @@
+[package]
+name = "nt"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+minreq = { version = "2.14.1", features = ["https-rustls-probe"] }
+rand = "0.10.1"
+rouille = "3.6.2"
+serde_json = "1.0.149"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = 'abort'

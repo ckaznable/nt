@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1.7
+
+FROM --platform=linux/arm64 docker.io/debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG BIN_PATH=container-bin/nt
+ARG BIN_NAME=nt
+
+WORKDIR /app
+COPY ${BIN_PATH} /usr/local/bin/${BIN_NAME}
+RUN chmod +x /usr/local/bin/${BIN_NAME}
+
+ENV NT_BIND_ADDR=0.0.0.0:8080
+EXPOSE 8080
+
+ENTRYPOINT ["/usr/local/bin/nt"]
